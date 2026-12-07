@@ -220,48 +220,48 @@ trait WithNext {
 impl WithNext for tll_scheme_message_t {
     #[inline(always)]
     unsafe fn get_next_unchecked(value: *const Self) -> *const Self {
-        (*value).next
+        unsafe { (*value).next }
     }
 
     #[inline(always)]
     unsafe fn get_name_unchecked(value: *const Self) -> *const i8 {
-        (*value).name
+        unsafe { (*value).name }
     }
 }
 
 impl WithNext for tll_scheme_field_t {
     #[inline(always)]
     unsafe fn get_next_unchecked(value: *const Self) -> *const Self {
-        (*value).next
+        unsafe { (*value).next }
     }
 
     #[inline(always)]
     unsafe fn get_name_unchecked(value: *const Self) -> *const i8 {
-        (*value).name
+        unsafe { (*value).name }
     }
 }
 
 impl WithNext for tll_scheme_enum_t {
     #[inline(always)]
     unsafe fn get_next_unchecked(value: *const Self) -> *const Self {
-        (*value).next
+        unsafe { (*value).next }
     }
 
     #[inline(always)]
     unsafe fn get_name_unchecked(value: *const Self) -> *const i8 {
-        (*value).name
+        unsafe { (*value).name }
     }
 }
 
 impl WithNext for tll_scheme_enum_value_t {
     #[inline(always)]
     unsafe fn get_next_unchecked(value: *const Self) -> *const Self {
-        (*value).next
+        unsafe { (*value).next }
     }
 
     #[inline(always)]
     unsafe fn get_name_unchecked(value: *const Self) -> *const i8 {
-        (*value).name
+        unsafe { (*value).name }
     }
 }
 
@@ -582,7 +582,7 @@ impl<'a> Field<'a> {
     }
 
     pub unsafe fn type_msg_unchecked(&self) -> Option<Message<'a>> {
-        let ptr = (*self.data.ptr).__bindgen_anon_1.type_msg;
+        let ptr = unsafe { (*self.data.ptr).__bindgen_anon_1.type_msg };
         if ptr.is_null() {
             None
         } else {
@@ -599,7 +599,7 @@ impl<'a> Field<'a> {
     }
 
     pub unsafe fn type_ptr_unchecked(&self) -> Option<Field<'a>> {
-        let ptr = (*self.data.ptr).__bindgen_anon_1.__bindgen_anon_1.type_ptr;
+        let ptr = unsafe { (*self.data.ptr).__bindgen_anon_1.__bindgen_anon_1.type_ptr };
         if ptr.is_null() {
             None
         } else {

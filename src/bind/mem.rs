@@ -35,7 +35,7 @@ impl<const SIZE: usize, Buf: MemRead> ByteString<SIZE, Buf> {
         std::str::from_utf8(self.as_slice())
     }
     pub unsafe fn as_str_unchecked(&self) -> &str {
-        std::str::from_utf8_unchecked(self.as_slice())
+        unsafe { std::str::from_utf8_unchecked(self.as_slice()) }
     }
     pub fn as_slice(&self) -> &[u8] {
         self.data.mem_get_bytestring(0, SIZE)
