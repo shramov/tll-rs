@@ -686,7 +686,7 @@ macro_rules! declare_channel_module {
 unsafe extern "C" fn _channel_module_init(_m: *mut tll_channel_module_t, ctx: *mut tll_channel_context_t, _cfg: *const tll_config_t) -> std::os::raw::c_int
 {
     $(
-    if let Err(e) = Context::from(ctx).register($impl0::channel_impl()) { return e.code.unwrap_or(EINVAL); };
+    if let Err(e) = $crate::channel::Context::from(ctx).register($impl0::channel_impl()) { return e.code.unwrap_or(EINVAL); };
     )*
     0
 }
@@ -695,7 +695,7 @@ unsafe extern "C" fn _channel_module_free(_m: *mut tll_channel_module_t, ctx: *m
 {
     /*
     $(
-    if let Err(_) = Context::from(ctx).unregister($impl0()) { assert!(false, "Failed to unload"); };
+    if let Err(_) = $crate::channel::Context::from(ctx).unregister($impl0()) { assert!(false, "Failed to unload"); };
     )*
     */
     0
