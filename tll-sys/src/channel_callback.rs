@@ -25,9 +25,10 @@ pub fn channel_callback_data(internal: &tll_channel_internal_t, msg: *const tll_
     for i in 0..internal.data_cb_size {
         unsafe {
             let ptr = internal.data_cb.offset(i as isize);
-            let cb = std::ptr::addr_of!((*ptr).cb).read_unaligned();
-            let user = std::ptr::addr_of!((*ptr).user).read_unaligned();
-            cb.unwrap()(internal.self_, msg, user);
+            if let Some(cb) = std::ptr::addr_of!((*ptr).cb).read_unaligned() {
+                let user = std::ptr::addr_of!((*ptr).user).read_unaligned();
+                cb(internal.self_, msg, user);
+            }
         }
     }
     0
@@ -50,9 +51,10 @@ pub fn channel_callback(internal: &tll_channel_internal_t, msg: *const tll_msg_t
             if mask & (1u32 << t) == 0 {
                 continue;
             }
-            let cb = std::ptr::addr_of!((*ptr).cb).read_unaligned();
-            let user = std::ptr::addr_of!((*ptr).user).read_unaligned();
-            cb.unwrap()(internal.self_, msg, user);
+            if let Some(cb) = std::ptr::addr_of!((*ptr).cb).read_unaligned() {
+                let user = std::ptr::addr_of!((*ptr).user).read_unaligned();
+                cb(internal.self_, msg, user);
+            }
         }
     }
     0

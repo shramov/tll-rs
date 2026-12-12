@@ -53,7 +53,7 @@ impl ChannelImpl for Echo {
     }
 
     fn post(&mut self, msg: &Message) -> Result<()> {
-        self.base_mut().callback_data(msg);
+        self.base_mut().callback(msg);
         Ok(())
     }
 }
@@ -95,6 +95,63 @@ fn test() -> Result<()> {
 
         assert!(c.post(Message::new().set_msgid(100).set_seq(100).set_data(b"abcd")).is_ok())
     }
+
+    Ok(())
+}
+
+#[derive(Default, Debug)]
+struct Counter {
+    pub data: usize,
+}
+
+impl CallbackMut<()> for Counter {
+    fn message_callback_mut(&mut self, _c: &Channel, m: &Message) -> i32 {
+        println!("Callback {}: {:?}", self.data, m.get_type());
+        self.data += 1;
+        0
+    }
+}
+
+
+#[test]
+fn test_callback_del() -> Result<()> {
+    let ctx = Context::new();
+    ctx.register(Echo::channel_impl())?;
+
+    let mut c = ctx.channel("echo://;name=echo;dump=frame")?;
+
+    let mut d0 = Counter::default();
+    let mut d1 = Counter::default();
+    let mut c0 = Counter::default();
+    let mut c1 = Counter::default();
+    let cbd = c.callback_add_mut(&mut d0, MsgMask::Data)?;
+    c.callback_add_mut(&mut d1, MsgMask::Data)?.release();
+    let cbc = c.callback_add_mut(&mut c0, MsgMask::Control)?;
+    c.callback_add_mut(&mut c1, MsgMask::Control)?.release();
+
+    assert_eq!(c.state(), State::Closed);
+    c.open(None)?;
+    assert_eq!(c.state(), State::Opening);
+    c.process()?;
+    assert_eq!(c.state(), State::Active);
+
+    let mut msg = Message::new();
+    c.post(&msg)?;
+    assert_eq!(d0.data, 1);
+    assert_eq!(d1.data, 1);
+    drop(cbd);
+    c.post(&msg)?;
+    assert_eq!(d0.data, 1);
+    assert_eq!(d1.data, 2);
+
+    msg.set_type(MsgType::Control);
+    c.post(&msg)?;
+    assert_eq!(c0.data, 1);
+    assert_eq!(c1.data, 1);
+    drop(cbc);
+    c.post(&msg)?;
+    assert_eq!(c0.data, 1);
+    assert_eq!(c1.data, 2);
 
     Ok(())
 }
