@@ -701,7 +701,7 @@ unsafe extern "C" fn _channel_module_free(_m: *mut tll_channel_module_t, ctx: *m
     0
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 unsafe extern "C" fn tll_channel_module() -> *const tll_channel_module_t
 {
     static mut MODULE : tll_channel_module_t =
