@@ -3,7 +3,7 @@
 use tll_sys::channel::*;
 
 bitflags! {
-    //#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)] // Enable for bitflags >= 2.0
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     pub struct Caps: u32 {
         const Input = TLL_CAPS_INPUT;
         const Output = TLL_CAPS_OUTPUT;
@@ -16,7 +16,7 @@ bitflags! {
 }
 
 bitflags! {
-    //#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)] // Enable for bitflags >= 2.0
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     pub struct DCaps: u32 {
         const POLLIN = TLL_DCAPS_POLLIN;
         const POLLOUT = TLL_DCAPS_POLLOUT;
@@ -37,7 +37,7 @@ bitflags! {
 }
 
 bitflags! {
-    //#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)] // Enable for bitflags >= 2.0
+    #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
     pub struct MsgMask: u32 {
         const All = TLL_MESSAGE_MASK_ALL;
         const Data = TLL_MESSAGE_MASK_DATA;
