@@ -45,13 +45,14 @@ pub enum SchemePolicy {
 }
 
 #[derive(Debug, Eq, PartialEq)]
+#[repr(u32)]
 enum DumpMode {
-    Disable = TLL_MESSAGE_LOG_DISABLE as isize,
-    Frame = TLL_MESSAGE_LOG_FRAME as isize,
-    Text = TLL_MESSAGE_LOG_TEXT as isize,
-    TextHex = TLL_MESSAGE_LOG_TEXT_HEX as isize,
-    Scheme = TLL_MESSAGE_LOG_SCHEME as isize,
-    Auto = TLL_MESSAGE_LOG_AUTO as isize,
+    Disable = TLL_MESSAGE_LOG_DISABLE as u32,
+    Frame = TLL_MESSAGE_LOG_FRAME as u32,
+    Text = TLL_MESSAGE_LOG_TEXT as u32,
+    TextHex = TLL_MESSAGE_LOG_TEXT_HEX as u32,
+    Scheme = TLL_MESSAGE_LOG_SCHEME as u32,
+    Auto = TLL_MESSAGE_LOG_AUTO as u32,
 }
 
 impl std::str::FromStr for DumpMode {
