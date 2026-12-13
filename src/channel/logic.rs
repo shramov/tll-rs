@@ -48,6 +48,12 @@ impl std::ops::Index<usize> for Logic {
     }
 }
 
+impl std::ops::IndexMut<usize> for Logic {
+    fn index_mut(&mut self, index: usize) -> &mut Self::Output {
+        self.channels.index_mut(index)
+    }
+}
+
 impl<'a> std::iter::IntoIterator for &'a Logic {
     type Item = <&'a Vec<Channel> as std::iter::IntoIterator>::Item;
     type IntoIter = <&'a Vec<Channel> as std::iter::IntoIterator>::IntoIter;
