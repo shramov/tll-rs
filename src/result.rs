@@ -18,7 +18,15 @@ impl std::fmt::Display for Error {
     }
 }
 
-pub type Result<T> = std::result::Result<T, Error>;
+impl std::error::Error for Error {}
+
+impl Error {
+    pub fn from_error(e: impl std::error::Error) -> Self {
+        Error::from(e.to_string())
+    }
+}
+
+pub type Result<T, E = Error> = std::result::Result<T, E>;
 
 /*
 impl<T: std::error::Error> From<T> for Error {
@@ -59,32 +67,32 @@ impl From<i32> for Error {
 }
 
 impl From<std::str::Utf8Error> for Error {
-    fn from(_: std::str::Utf8Error) -> Self {
-        Error::from("Invalid utf-8 string")
+    fn from(e: std::str::Utf8Error) -> Self {
+        Self::from_error(e)
     }
 }
 
 impl From<std::num::ParseIntError> for Error {
     fn from(e: std::num::ParseIntError) -> Self {
-        Error::from(e.to_string())
+        Self::from_error(e)
     }
 }
 
 impl From<std::num::ParseFloatError> for Error {
     fn from(e: std::num::ParseFloatError) -> Self {
-        Error::from(e.to_string())
+        Self::from_error(e)
     }
 }
 
 impl From<std::io::Error> for Error {
     fn from(e: std::io::Error) -> Self {
-        Self::from(format!("IO error: {}", e))
+        Self::from_error(e)
     }
 }
 
 impl From<std::fmt::Error> for Error {
-    fn from(_: std::fmt::Error) -> Self {
-        Self::from("Formatting error")
+    fn from(e: std::fmt::Error) -> Self {
+        Self::from_error(e)
     }
 }
 
